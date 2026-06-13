@@ -1,0 +1,36 @@
+# === Binarios compilados ===
+rt
+rt.exe
+*.exe
+*.out
+
+# === Objetos / artefactos de compilacion ===
+*.o
+*.obj
+*.a
+*.lib
+*.d
+*.gch          # headers precompilados (src/*.h.gch)
+
+# === Renders generados ===
+# La salida por defecto del renderer es image.ppm. Los PPM son regenerables y
+# pesados (texto P3), no conviene versionarlos.
+image.ppm
+*.ppm
+# Imagenes de prueba que genera el flujo de verificacion
+test_*.png
+v_*.ppm
+ref_*.ppm
+
+# === Sistema operativo ===
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# === Editores / IDE ===
+*.swp
+*~
+.idea/
+# .vscode/        # descomenta si NO quieres versionar config del editor
