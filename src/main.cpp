@@ -25,7 +25,8 @@ enum Proyecto
 	P2,
 	P3,
 	P4,
-	P5
+	P5,
+	P6
 };
 
 struct Config
@@ -70,6 +71,8 @@ static Color shade(const Scene &s, const Ray &r, const Config &cfg)
 	case P5:
 		return (cfg.tecnicaP5 == 1) ? shadeMIS(s, r)
 									: shadePT(s, r, 1, cfg.maxBounce);
+	case P6:
+		return shadeMIS(s, r); // usa MIS para la escena de triangulos
 	}
 	return Color();
 }
@@ -92,7 +95,8 @@ static Config menu(int sppArg)
 	printf("  3) Proyecto 3 - Muestreo de importancia de fuentes\n");
 	printf("  4) Proyecto 4 - Microfacet (conductores asperos)\n");
 	printf("  5) Proyecto 5 - Proyecto Final (MIS / Path Tracing)\n");
-	cfg.proyecto = (Proyecto)leerOpcion("Seleccione proyecto", 1, 5, 5);
+	printf("  6) Proyecto 6 - Prueba de triangulos (cubo en Cornell)\n");
+	cfg.proyecto = (Proyecto)leerOpcion("Seleccione proyecto", 1, 6, 5);
 
 	switch (cfg.proyecto)
 	{
@@ -148,6 +152,10 @@ static Config menu(int sppArg)
 		cfg.escena = (e == 1) ? SCENE_MICROFACET_MULTI : SCENE_MICROFACET_PUNTUAL;
 		break;
 	}
+
+	case P6:
+		cfg.escena = SCENE_TRIANGULOS_CORNELL;
+		break;
 	}
 
 	cfg.spp = (sppArg > 0) ? sppArg : leerOpcion("\nMuestras por pixel (spp)", 1, 100000, 32);

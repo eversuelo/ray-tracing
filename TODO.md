@@ -10,16 +10,16 @@ a tocar `brdf.h`, `bsdf.h` ni `integrators.h`.
 ---
 
 ## Fase 1 — Primitiva `Triangle`
-- [ ] Crear `src/triangle.h` con `class Triangle : public Shape`.
-- [ ] Implementar `intersect()` con **Möller–Trumbore** (rayo-triángulo).
-- [ ] Implementar `normalAt()`:
-  - [ ] normal por cara (plano del triángulo), y
-  - [ ] (opcional) normal interpolada por coordenadas baricéntricas para
+- [x] Crear `src/triangle.h` con `class Triangle : public Shape`.
+- [x] Implementar `intersect()` con **Möller–Trumbore** (rayo-triángulo).
+- [x] Implementar `normalAt()`:
+  - [x] normal por cara (plano del triángulo), y
+  - [x] (opcional) normal interpolada por coordenadas baricéntricas para
         sombreado suave, usando normales por vértice `n0,n1,n2`.
-- [ ] `isDelta()` → `false`; `position()` → centroide.
-- [ ] Soporte como emisor (si el triángulo emite):
-  - [ ] `sampleArea()` con muestreo baricéntrico uniforme del triángulo.
-  - [ ] `sampleSolidAngle()` / `pdfSolidAngle()` (puede empezar como
+- [x] `isDelta()` → `false`; `position()` → centroide.
+- [x] Soporte como emisor (si el triángulo emite):
+  - [x] `sampleArea()` con muestreo baricéntrico uniforme del triángulo.
+  - [x] `sampleSolidAngle()` / `pdfSolidAngle()` (puede empezar como
         conversión área→ángulo sólido).
 - [ ] **Prueba:** un solo triángulo y luego un cubo (12 triángulos) en la caja
       de Cornell; validar intersección, normales y materiales (difuso y
@@ -62,7 +62,7 @@ a tocar `brdf.h`, `bsdf.h` ni `integrators.h`.
 4. Fase 4 (escena + menú).
 
 ## Notas / decisiones pendientes
-- [ ] Conseguir un `.obj` de carro (definir ruta dentro del repo, p. ej.
+- [x] Conseguir un `.obj` de carro (definir ruta dentro del repo, p. ej.
       `assets/car.obj`).
 - [ ] ¿Sombreado suave (normales interpoladas) o plano (facetado)?
 - [ ] ¿Materiales desde `.mtl` o asignados a mano por grupo?
